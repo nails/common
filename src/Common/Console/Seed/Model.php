@@ -284,7 +284,7 @@ abstract class Model implements Interfaces\Database\Seeder
     {
         if (classUses($oModel, Traits\Model\Publishable::class)) {
             //  Ensure the expiration is after the publish date
-            $sColumnPublished = $oModel->getColumnDateExpire();
+            $sColumnPublished = $oModel->getColumnDatePublished();
             $sColumnExpire    = $oModel->getColumnDateExpire();
             if ($sColumnExpire && $sColumnPublished) {
                 $aOut[$sColumnExpire] = $this->randomDateTime($aOut[$sColumnPublished]);
