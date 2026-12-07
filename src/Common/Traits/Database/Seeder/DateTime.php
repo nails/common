@@ -94,7 +94,7 @@ trait DateTime
     {
         /** @var \DateTime $oNow */
         $oNow = Factory::factory('DateTime');
-        return $this->randomDateTime($oNow->format('Y-m-d'), $sHigh);
+        return $this->randomDateTime($oNow->format('Y-m-d'), $sHigh, 'Y-m-d');
     }
 
     // --------------------------------------------------------------------------
@@ -111,7 +111,7 @@ trait DateTime
     {
         /** @var \DateTime $oNow */
         $oNow = Factory::factory('DateTime');
-        return $this->randomDateTime($sLow, $oNow->format('Y-m-d'));
+        return $this->randomDateTime($sLow, $oNow->format('Y-m-d'), 'Y-m-d');
     }
 
     // --------------------------------------------------------------------------
