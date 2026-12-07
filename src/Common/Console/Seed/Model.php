@@ -80,35 +80,74 @@ abstract class Model implements Interfaces\Database\Seeder
      */
     public function execute(): self
     {
-        /** @var Locale $oLocale */
-        $oLocale = Factory::service('Locale');
-        $oModel  = Factory::model(static::CONFIG_MODEL_NAME, static::CONFIG_MODEL_PROVIDER);
+        $oModel = Factory::model(static::CONFIG_MODEL_NAME, static::CONFIG_MODEL_PROVIDER);
 
-        $oDefaultLocale   = $oLocale->getDefautLocale();
-        $aFieldsDescribed = $oModel->describeFields();
-        $aFields          = [];
-
-        foreach ($aFieldsDescribed as $oField) {
-            if (!in_array($oField->key, static::CONFIG_IGNORE_FIELDS)) {
-                $aFields[] = $oField;
-            }
-        }
-
-        for ($i = 0; $i < static::CONFIG_NUM_PER_SEED; $i++) {
-
-            $aData = $this->generate($aFields);
-
-            if (classUses($oModel, Traits\Model\Localised::class)) {
-                if (!$oModel->create($aData, false, $oDefaultLocale)) {
-                    throw new NailsException('Failed to create item. ' . $oModel->lastError());
-                }
-
-            } elseif (!$oModel->create($aData)) {
-                throw new NailsException('Failed to create item. ' . $oModel->lastError());
-            }
-        }
+        $this->createRecords($oModel, static::CONFIG_NUM_PER_SEED);
 
         return $this;
+    }
+
+    // --------------------------------------------------------------------------
+
+    /**
+     * Generates and creates a number of records
+     *
+     * @param \Nails\Common\Model\Base $model The model being seeded
+     * @param int                      $count The number of records to create; nothing is created when this is zero or less
+     *
+     * @return void
+     * @throws FactoryException
+     * @throws NailsException
+     */
+    protected function createRecords(\Nails\Common\Model\Base $model, int $count): void
+    {
+        if ($count <= 0) {
+            return;
+        }
+
+        $fields = [];
+        foreach ($model->describeFields() as $field) {
+            if (!in_array($field->key, static::CONFIG_IGNORE_FIELDS)) {
+                $fields[] = $field;
+            }
+        }
+
+        for ($i = 0; $i < $count; $i++) {
+            $this->createRecord($model, $this->generate($fields));
+        }
+    }
+
+    // --------------------------------------------------------------------------
+
+    /**
+     * Creates a single record from generated data
+     *
+     * Override this to change how a record is written, for example to write
+     * a parent row and its translations.
+     *
+     * @param \Nails\Common\Model\Base $model The model being seeded
+     * @param mixed[]                  $data  The generated data
+     *
+     * @return void
+     * @throws FactoryException
+     * @throws NailsException
+     */
+    protected function createRecord(\Nails\Common\Model\Base $model, array $data): void
+    {
+        if (classUses($model, Traits\Model\Localised::class)) {
+            /** @var Locale $locale */
+            $locale  = Factory::service('Locale');
+            $created = $model->create($data, false, $locale->getDefautLocale());
+        } else {
+            $created = $model->create($data);
+        }
+
+        if (!$created) {
+            throw new NailsException(sprintf(
+                'Failed to create item. %s',
+                $model->lastError()
+            ));
+        }
     }
 
     // --------------------------------------------------------------------------
