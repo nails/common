@@ -19,7 +19,8 @@ use Nails\Common\Console\Seed\Model;
  */
 class {{MODEL_NAME}} extends Model
 {
-    const CONFIG_MODEL_NAME = '{{MODEL_NAME}}';
+    const CONFIG_MODEL_NAME     = '{{MODEL_NAME}}';
+    const CONFIG_MODEL_PROVIDER = '{{MODEL_PROVIDER}}';
 }
 
 EOD;
