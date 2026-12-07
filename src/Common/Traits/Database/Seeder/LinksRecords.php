@@ -11,9 +11,14 @@ use Nails\Factory;
 /**
  * Trait LinksRecords
  *
- * For use with Nails\Common\Console\Seed\Model and AssignsForeignKeys. Fills a
- * pivot (link) table until CONFIG_NUM_PER_SEED rows exist. Each row holds only
- * the foreign keys from foreignKeys() and its timestamps.
+ * For use with Nails\Common\Console\Seed\Model. Fills a pivot (link) table
+ * until CONFIG_NUM_PER_SEED rows exist. Each row holds only the foreign keys
+ * from foreignKeys() and its timestamps.
+ *
+ * LinksRecords brings FillsToCount and AssignsForeignKeys with it, so a seeder
+ * does not need to import them. Importing AssignsForeignKeys as well is
+ * harmless. To customise the keys, alias the trait's method:
+ * `use LinksRecords { applyForeignKeys as assignForeignKeys; }`.
  *
  * Rows are inserted directly: Model::create() formats the related records, and
  * those formatters can expect columns which are not loaded while seeding.
@@ -22,11 +27,8 @@ use Nails\Factory;
  */
 trait LinksRecords
 {
+    use AssignsForeignKeys;
     use FillsToCount;
-
-    // --------------------------------------------------------------------------
-
-    abstract protected function applyForeignKeys(array $row): array;
 
     // --------------------------------------------------------------------------
 
