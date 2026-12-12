@@ -96,7 +96,7 @@ final class Config
             static::set($sKey, $mDefault);
         }
 
-        //  (Pablo - 2020-03-02) - Set as a constant as well, for backwards compatability
+        //  (Pablo - 2020-03-02) - Set as a constant as well, for backwards compatibility
         Functions::define($sKey, static::get($sKey));
     }
 
