@@ -90,11 +90,18 @@ class Field
     public $info_class = '';
 
     /**
+     * The field's tab
+     *
+     * @var string
+     */
+    public $tab = 'Details';
+
+    /**
      * The field's fieldset
      *
      * @var string
      */
-    public $fieldset = 'Details';
+    public $fieldset = '';
 
     /**
      * The field's data
@@ -459,6 +466,33 @@ class Field
     // --------------------------------------------------------------------------
 
     /**
+     * Get the tab property
+     *
+     * @return string
+     */
+    public function getTab(): string
+    {
+        return $this->tab;
+    }
+
+    // --------------------------------------------------------------------------
+
+    /**
+     * Set the tab property
+     *
+     * @param string $tab The value to set
+     *
+     * @return $this
+     */
+    public function setTab(string $tab): self
+    {
+        $this->tab = $tab;
+        return $this;
+    }
+
+    // --------------------------------------------------------------------------
+
+    /**
      * Get the fieldset property
      *
      * @return string
@@ -473,13 +507,13 @@ class Field
     /**
      * Set the fieldset property
      *
-     * @param string $Fieldset The value to set
+     * @param string $fieldset The value to set
      *
      * @return $this
      */
-    public function setFieldset(string $Fieldset): self
+    public function setFieldset(string $fieldset): self
     {
-        $this->fieldset = $Fieldset;
+        $this->fieldset = $fieldset;
         return $this;
     }
 
