@@ -14,7 +14,7 @@
         "sass": "^1.108",
         "sass-loader": "^17.1",
         "webpack": "^5.113",
-        "webpack-cli": "^7.3"
+        "webpack-cli": "^8.0"
     },
     "scripts": {
         "build": "webpack",
